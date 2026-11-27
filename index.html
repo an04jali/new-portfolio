@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aarti Singh — Computer Science Engineer | Full Stack Developer | AI Enthusiast. Building intelligent systems and engineering digital experiences.">
+  <meta name="theme-color" content="#0a0f1a">
+  <title>Aarti Singh | Computer Science Engineer & AI Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#050810',
+            bgElevated: '#0a0f1a',
+            surface: '#111827',
+            surfaceHover: '#1a2235',
+            border: '#1f2a44',
+            text: '#f1f5f9',
+            textMuted: '#8b9ab8',
+            accent: '#00d4ff',
+            accentViolet: '#a855f7',
+            accentCyan: '#22d3ee',
+            accentDim: '#0ea5e9',
+          },
+          fontFamily: {
+            display: ['Instrument Serif', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          fontSize: {
+            'fluid-xs': 'clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem)',
+            'fluid-sm': 'clamp(0.875rem, 0.8rem + 0.35vw, 1rem)',
+            'fluid-base': 'clamp(1rem, 0.9rem + 0.5vw, 1.125rem)',
+            'fluid-lg': 'clamp(1.125rem, 1rem + 0.6vw, 1.375rem)',
+            'fluid-xl': 'clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem)',
+            'fluid-2xl': 'clamp(2rem, 1.5rem + 2.5vw, 3.5rem)',
+            'fluid-3xl': 'clamp(3rem, 2rem + 5vw, 6rem)',
+            'fluid-4xl': 'clamp(4rem, 2.5rem + 7vw, 9rem)',
+          },
+          spacing: {
+            '18': '4.5rem',
+            '22': '5.5rem',
+            '26': '6.5rem',
+            '30': '7.5rem',
+          },
+          borderRadius: {
+            'xl': '1rem',
+            '2xl': '1.5rem',
+            '3xl': '2rem',
+          },
+          boxShadow: {
+            'glow': '0 0 40px -10px rgba(0, 212, 255, 0.3), 0 20px 40px -20px rgba(0, 0, 0, 0.5)',
+            'glow-violet': '0 0 40px -10px rgba(168, 85, 247, 0.3), 0 20px 40px -20px rgba(0, 0, 0, 0.5)',
+            'glass': '0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+            'card': '0 4px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.03)',
+          },
+          transitionDuration: {
+            '400': '400ms',
+            '600': '600ms',
+          },
+          transitionTimingFunction: {
+            'expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="addon.css">
+<link rel="stylesheet" href="addon-2.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+  <!-- Custom Cursor -->
+  <div id="cursor" class="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Three.js Canvas -->
+  <canvas id="hero-canvas" class="fixed inset-0 -z-10" aria-hidden="true"></canvas>
+
+  <!-- Background Glows -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,212,255,0.15)_0%,transparent_70%)] blur-3xl animate-pulse-slow"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.12)_0%,transparent_70%)] blur-3xl animate-pulse-slow delay-1000"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.06)_0%,transparent_70%)] blur-3xl animate-pulse-slow delay-2000"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav" class="fixed top-0 left-0 right-0 z-50 glass-nav" role="navigation" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#top" class="nav-brand" aria-label="Aarti Singh - Home">
+        <span class="font-display text-fluid-xl font-normal text-text">Aarti Singh</span>
+        <span class="ml-2 text-fluid-xs text-accent font-medium tracking-widest uppercase hidden sm:inline-block">Portfolio</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#achievements" class="nav-link">Achievements</a>
+        <a href="#github" class="nav-link">GitHub</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#contact" class="btn btn-ghost hidden sm:inline-flex">Get In Touch</a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-surface border border-border text-text" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden fixed inset-0 top-16 bg-bg/95 backdrop-blur-xl border-t border-border z-40 flex flex-col items-center py-12 gap-6" role="dialog" aria-label="Mobile menu">
+      <a href="#about" class="nav-link mobile-nav-link">About</a>
+      <a href="#skills" class="nav-link mobile-nav-link">Skills</a>
+      <a href="#projects" class="nav-link mobile-nav-link">Projects</a>
+      <a href="#experience" class="nav-link mobile-nav-link">Experience</a>
+      <a href="#achievements" class="nav-link mobile-nav-link">Achievements</a>
+      <a href="#github" class="nav-link mobile-nav-link">GitHub</a>
+      <a href="#contact" class="nav-link mobile-nav-link">Contact</a>
+      <a href="#contact" class="btn btn-primary mt-4">Get In Touch</a>
+    </div>
+  </nav>
+
+  <!-- Progress Bar -->
+  <div id="progress-bar" class="fixed top-0 left-0 h-0.5 bg-gradient-to-r from-accent to-accentViolet z-50 origin-left scale-x-0 transform transition-transform duration-100" aria-hidden="true"></div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center px-6" aria-labelledby="hero-heading">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="hero-content text-center relative z-10" data-reveal="fade-up">
+          <div class="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/50 border border-border backdrop-blur-xl mb-8" data-reveal="fade-up" style="--d: .1s">
+            <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+            <span class="text-fluid-sm text-textMuted font-medium tracking-wide">Computer Science Engineer • Class of 2027</span>
+          </div>
+<h1 id="hero-heading" class="font-display text-fluid-4xl font-normal text-text leading-tight mb-6" data-reveal="fade-up" style="--d: .2s" data-split>
+  Hi, I'm Aarti Singh.
+</h1>
+<p class="text-fluid-xl text-textMuted max-w-3xl mx-auto mb-10 leading-relaxed" data-reveal="fade-up" style="--d: .3s">
+  Building Intelligent Systems. Engineering Digital Experiences.
+</p>
+            Building Intelligent Systems.<br>Engineering Digital Experiences.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16" data-reveal="fade-up" style="--d: .4s">
+            <a href="#projects" class="btn btn-primary group">
+              <span class="relative z-10">Explore My Work</span>
+              <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </a>
+            <a href="#contact" class="btn btn-glass group" download>
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+          <div class="hero-stats grid grid-cols-3 gap-6 max-w-2xl mx-auto" data-reveal="fade-up" style="--d: .5s">
+            <div class="stat-item">
+              <div class="stat-value font-display text-fluid-2xl text-accent">51</div>
+              <div class="stat-label text-fluid-xs text-textMuted tracking-wide">Repositories</div>
+            </div>
+            <div class="stat-item border-l border-r border-border px-6">
+              <div class="stat-value font-display text-fluid-2xl text-accentViolet">3</div>
+              <div class="stat-label text-fluid-xs text-textMuted tracking-wide">Major Projects</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value font-display text-fluid-2xl text-accentCyan">1416</div>
+              <div class="stat-label text-fluid-xs text-textMuted tracking-wide">CodeChef Rating</div>
+            </div>
+          </div>
+        </div>
+        <!-- Social Links -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-6" data-reveal="fade-up" style="--d: .6s" role="list" aria-label="Social links">
+          <a href="https://github.com/an04jali" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" role="listitem">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/aarti-singh-355b7b1a3/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" role="listitem">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="mailto:aarti.singhh1518@gmail.com" class="social-link" aria-label="Email" role="listitem">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+          <a href="https://x.com/anjali17singh" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter)" role="listitem">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce-slow" aria-hidden="true">
+          <svg class="w-6 h-6 text-textMuted/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section py-26 md:py-30 px-6" aria-labelledby="about-heading">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+          <div data-reveal="fade-right">
+            <div class="about-badge inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/50 border border-border backdrop-blur-xl mb-6" data-reveal="fade-up" style="--d: .1s">
+              <span class="w-2 h-2 rounded-full bg-accentViolet animate-ping"></span>
+              <span class="text-fluid-sm text-textMuted font-medium tracking-wide">About Me</span>
+            </div>
+            <h2 id="about-heading" class="font-display text-fluid-3xl font-normal text-text mb-6" data-reveal="fade-up" style="--d: .2s" data-split>
+              Computer Science Engineer passionate about AI and full-stack development.
+            </h2>
+            <div class="prose prose-invert max-w-none" data-reveal="fade-up" style="--d: .3s">
+              <p class="text-fluid-lg text-textMuted leading-relaxed mb-6">
+                I am a Computer Science Engineering student at <strong class="text-text">Madan Mohan Malaviya University of Technology</strong>, graduating in 2027. I enjoy building practical software solutions, exploring Artificial Intelligence and developing full-stack applications.
+              </p>
+              <p class="text-fluid-lg text-textMuted leading-relaxed mb-6">
+                My interests include software engineering, backend development, AI-powered applications, agentic systems and cloud technologies.
+              </p>
+              <p class="text-fluid-lg text-textMuted leading-relaxed">
+                I love transforming ideas into functional products and continuously learning technologies that solve real-world problems.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 mt-10" data-reveal="fade-up" style="--d: .4s" role="list" aria-label="Interest tags">
+              <span class="interest-tag" role="listitem">Software Engineering</span>
+              <span class="interest-tag" role="listitem">Backend Development</span>
+              <span class="interest-tag" role="listitem">AI-Powered Applications</span>
+              <span class="interest-tag" role="listitem">Agentic Systems</span>
+              <span class="interest-tag" role="listitem">Cloud Technologies</span>
+              <span class="interest-tag" role="listitem">Full-Stack Development</span>
+            </div>
+          </div>
+          <div class="relative" data-reveal="fade-left">
+            <div class="about-cards grid grid-cols-2 gap-4">
+              <article class="card card-interactive group" data-reveal="fade-up" style="--d: .1s">
+                <div class="card-icon w-12 h-12 rounded-2xl bg-gradient-to-br from-accent to-accentCyan flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </div>
+                <h3 class="font-display text-fluid-xl font-normal text-text mb-2">Computer Science</h3>
+                <p class="text-fluid-sm text-textMuted">Engineering fundamentals, algorithms, data structures, and system design principles.</p>
+              </article>
+              <article class="card card-interactive group" data-reveal="fade-up" style="--d: .2s">
+                <div class="card-icon w-12 h-12 rounded-2xl bg-gradient-to-br from-accentViolet to-purple-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </div>
+                <h3 class="font-display text-fluid-xl font-normal text-text mb-2">Software Development</h3>
+                <p class="text-fluid-sm text-textMuted">Full-stack applications with React, Node.js, and modern development practices.</p>
+              </article>
+              <article class="card card-interactive group" data-reveal="fade-up" style="--d: .3s">
+                <div class="card-icon w-12 h-12 rounded-2xl bg-gradient-to-br from-accentCyan to-teal-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <h3 class="font-display text-fluid-xl font-normal text-text mb-2">Artificial Intelligence</h3>
+                <p class="text-fluid-sm text-textMuted">LLM APIs, RAG systems, LangChain, LangGraph, and agentic AI architectures.</p>
+              </article>
+              <article class="card card-interactive group" data-reveal="fade-up" style="--d: .4s">
+                <div class="card-icon w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.734-.988-2.386l-.548-.547z"/></svg>
+                </div>
+                <h3 class="font-display text-fluid-xl font-normal text-text mb-2">Problem Solving</h3>
+                <p class="text-fluid-sm text-textMuted">Competitive programming, DSA, and algorithmic thinking for efficient solutions.</p>
+              </article>
+            </div>
+            <!-- Floating decorative elements -->
+            <div class="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-gradient-to-br from-accent/20 to-transparent blur-2xl" aria-hidden="true"></div>
+            <div class="absolute bottom-6 left-6 w-24 h-24 rounded-full bg-gradient-to-br from-accentViolet/20 to-transparent blur-2xl" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section py-26 md:py-30 px-6 relative" aria-labelledby="skills-heading">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16" data-reveal="fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/50 border border-border backdrop-blur-xl mb-6" data-reveal="fade-up" style="--d: .1s">
+            <span class="w-2 h-2 rounded-full bg-accentCyan animate-ping"></span>
+            <span class="text-fluid-sm text-textMuted font-medium tracking-wide">Technical Skills</span>
+          </div>
+          <h2 id="skills-heading" class="font-display text-fluid-3xl font-normal text-text" data-reveal="fade-up" style="--d: .2s" data-split>
+            Interactive Skill Universe
+          </h2>
+          <p class="text-fluid-lg text-textMuted mt-4 max-w-2xl mx-auto" data-reveal="fade-up" style="--d: .3s">
+            Explore my technical expertise across programming, frontend, backend, databases, AI/ML, cloud, and design tools.
+          </p>
+        </div>
+
+        <!-- Skill Constellation Canvas -->
+        <div class="relative h-[600px] md:h-[700px] rounded-3xl overflow-hidden" data-reveal="fade-up" style="--d: .4s">
+          <canvas id="skills-canvas" class="w-full h-full" aria-label="Interactive skill constellation visualization"></canvas>
+          <div id="skill-tooltip" class="skill-tooltip hidden" role="tooltip"></div>
+        </div>
+
+        <!-- Skill Categories Legend -->
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mt-10" id="skills-legend" role="list" aria-label="Skill categories">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section py-26 md:py-30 px-6" aria-labelledby="projects-heading">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16" data-reveal="fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/50 border border-border backdrop-blur-xl mb-6" data-reveal="fade-up" style="--d: .1s">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+            <span class="text-fluid-sm text-textMuted font-medium tracking-wide">Featured Work</span>
+          </div>
+          <h2 id="projects-heading" class="font-display text-fluid-3xl font-normal text-text" data-reveal="fade-up" style="--d: .2s" data-split>
+            Featured Projects
+          </h2>
+          <p class="text-fluid-lg text-textMuted mt-4 max-w-2xl mx-auto" data-reveal="fade-up" style="--d: .3s">
+            Production-ready applications showcasing full-stack development, AI integration, and modern engineering practices.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label="Projects">
+          <!-- Project 1: CYBERNOVA AI -->
+          <article class="project-card card group relative overflow-hidden" data-reveal="fade-up" style="--d: .1s" role="listitem">
+            <div class="project-media aspect-video relative overflow-hidden">
+              <div class="project-gradient absolute inset-0 bg-gradient-to-br from-accent/20 via-transparent to-accentViolet/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div class="project-pattern absolute inset-0 opacity-30" aria-hidden="true">
+                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(#grid)"/></svg>
+              </div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="text-center p-8">
+                  <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-accent to-accentViolet flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                    <svg class="w-10 h-10 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </div>
+                  <span class="text-fluid-xs text-textMuted tracking-widest uppercase">AI SaaS Platform</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="badge badge-primary">Full Stack</span>
+                <span class="badge badge-violet">AI SaaS</span>
+              </div>
+              <h3 class="font-display text-fluid-xl font-normal text-text mb-3 group-hover:text-accent transition-colors">CYBERNOVA AI</h3>
+              <p class="text-fluid-sm text-textMuted mb-5 leading-relaxed">A full-stack AI-powered SaaS platform providing multiple intelligent tools including content generation, image processing, resume analysis, and interview preparation.</p>
+              <ul class="project-features space-y-2 mb-6" aria-label="Key features">
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>AI Article Writer & Blog Title Generator</li>
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>AI Image Generation & Background Removal</li>
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Resume Reviewer & ATS Scorer</li>
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>AI Mock Interview & Job Assistant</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mb-6" aria-label="Tech stack">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Tailwind CSS</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express.js</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Clerk</span>
+                <span class="tech-tag">Groq API</span>
+                <span class="tech-tag">Vercel</span>
+                <span class="tech-tag">Render</span>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-border">
+                <a href="https://github.com/an04jali/CYBERNOVA-AI" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass group">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://cybernova-ai-tysk.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary group">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <span>Live Demo</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: J D MATCHER -->
+          <article class="project-card card group relative overflow-hidden" data-reveal="fade-up" style="--d: .2s" role="listitem">
+            <div class="project-media aspect-video relative overflow-hidden">
+              <div class="project-gradient absolute inset-0 bg-gradient-to-br from-accentViolet/20 via-transparent to-accentCyan/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div class="project-pattern absolute inset-0 opacity-30" aria-hidden="true">
+                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><pattern id="grid2" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(#grid2)"/></svg>
+              </div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="text-center p-8">
+                  <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-accentViolet to-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                    <svg class="w-10 h-10 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  </div>
+                  <span class="text-fluid-xs text-textMuted tracking-widest uppercase">AI Matching System</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="badge badge-violet">Artificial Intelligence</span>
+                <span class="badge badge-primary">Full Stack</span>
+              </div>
+              <h3 class="font-display text-fluid-xl font-normal text-text mb-3 group-hover:text-accentViolet transition-colors">J D MATCHER</h3>
+              <p class="text-fluid-sm text-textMuted mb-5 leading-relaxed">An AI-powered application that analyzes resumes against job descriptions and generates structured matching insights with detailed feedback and history management.</p>
+              <ul class="project-features space-y-2 mb-6" aria-label="Key features">
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Resume Upload & Job Description Analysis</li>
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>AI-Powered Resume Matching</li>
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Structured Feedback & History</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mb-6" aria-label="Tech stack">
+                <span class="tech-tag">React.js</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express.js</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">LLM APIs</span>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-border">
+                <a href="https://github.com/an04jali" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass group">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button class="btn btn-sm btn-disabled" disabled aria-label="Live demo not available">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <span>Live Demo</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: FLOWSENTRY -->
+          <article class="project-card card group relative overflow-hidden" data-reveal="fade-up" style="--d: .3s" role="listitem">
+            <div class="project-media aspect-video relative overflow-hidden">
+              <div class="project-gradient absolute inset-0 bg-gradient-to-br from-accentCyan/20 via-transparent to-teal-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div class="project-pattern absolute inset-0 opacity-30" aria-hidden="true">
+                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><pattern id="grid3" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(#grid3)"/></svg>
+              </div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="text-center p-8">
+                  <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-accentCyan to-teal-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                    <svg class="w-10 h-10 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                  </div>
+                  <span class="text-fluid-xs text-textMuted tracking-widest uppercase">Agentic AI System</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="badge badge-cyan">Agentic AI</span>
+                <span class="badge badge-teal">Developer Tools</span>
+              </div>
+              <h3 class="font-display text-fluid-xl font-normal text-text mb-3 group-hover:text-accentCyan transition-colors">FLOWSENTRY</h3>
+              <p class="text-fluid-sm text-textMuted mb-5 leading-relaxed">An agentic MCP compatibility and change-impact analysis system designed to detect changes in tool definitions and identify potentially affected agent workflows.</p>
+              <ul class="project-features space-y-2 mb-6" aria-label="Key features">
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>MCP Tool Schema Snapshotting</li>
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Breaking Change Detection</li>
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Workflow Dependency Analysis</li>
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Agentic Impact Investigation</li>
+                <li class="flex items-center gap-2 text-fluid-sm text-textMuted"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Migration Suggestions & Regression Testing</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mb-6" aria-label="Tech stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">LangGraph</span>
+                <span class="tech-tag">MCP</span>
+                <span class="tech-tag">Agentic AI</span>
+                <span class="tech-tag">Pytest</span>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-border">
+                <a href="https://github.com/an04jali" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass group">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button class="btn btn-sm btn-disabled" disabled aria-label="Live demo not available">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <span>Live Demo</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION SECTION -->
+    <section id="experience" class="section py-26 md:py-30 px-6" aria-labelledby="experience-heading">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16" data-reveal="fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/50 border border-border backdrop-blur-xl mb-6" data-reveal="fade-up" style="--d: .1s">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+            <span class="text-fluid-sm text-textMuted font-medium tracking-wide">Journey</span>
+          </div>
+          <h2 id="experience-heading" class="font-display text-fluid-3xl font-normal text-text" data-reveal="fade-up" style="--d: .2s" data-split>
+            Experience & Education
+          </h2>
+        </div>
+
+        <div class="relative">
+          <!-- Timeline Line -->
+          <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accent/30 via-accentViolet/30 to-accentCyan/30 -translate-x-1/2 hidden lg:block" aria-hidden="true"></div>
+
+          <div class="space-y-12" role="list" aria-label="Experience and education timeline">
+            <!-- Education -->
+            <article class="timeline-item relative" data-reveal="fade-up" style="--d: .1s" role="listitem">
+              <div class="lg:w-1/2 lg:pr-12 text-right">
+                <div class="card card-interactive group p-6 relative">
+                  <div class="timeline-badge absolute right-0 top-1/2 -translate-y-1/2 -translate-x-1/2 lg:-translate-x-full w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shadow-glow z-10" aria-hidden="true">
+                    <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                  </div>
+                  <div class="flex items-center gap-3 mb-4 justify-end lg:justify-start">
+                    <span class="badge badge-amber">Education</span>
+                    <time class="text-fluid-sm text-textMuted font-mono" datetime="2023-2027">2023 – 2027</time>
+                  </div>
+                  <h3 class="font-display text-fluid-xl font-normal text-text mb-2">B.Tech – Computer Science and Engineering</h3>
+                  <p class="text-fluid-base text-accent/80 font-medium mb-3">Madan Mohan Malaviya University of Technology</p>
+                  <p class="text-fluid-sm text-textMuted">CGPA: 7.62 | Relevant coursework: Data Structures, Algorithms, Database Systems, Operating Systems, Computer Networks, Machine Learning</p>
+                </div>
+              </div>
+              <div class="lg:w-1/2 lg:pl-12 lg:pt-8"></div>
+            </article>
+
+            <!-- Business Operations Internship -->
+            <article class="timeline-item relative" data-reveal="fade-up" style="--d: .2s" role="listitem">
+              <div class="lg:w-1/2 lg:pl-12 lg:pt-8">
+                <div class="card card-interactive group p-6 relative">
+                  <div class="timeline-badge absolute left-0 top-1/2 -translate-y-1/2 translate-x-1/2 lg:-translate-x-full w-12 h-12 rounded-full bg-gradient-to-br from-accent to-accentCyan flex items-center justify-center shadow-glow z-10" aria-hidden="true">
+                    <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </div>
+                  <div class="flex items-center gap-3 mb-4">
+                    <span class="badge badge-cyan">Internship</span>
+                    <time class="text-fluid-sm text-textMuted font-mono" datetime="2024">2024</time>
+                  </div>
+                  <h3 class="font-display text-fluid-xl font-normal text-text mb-2">Business Operations Intern</h3>
+                  <p class="text-fluid-base text-accent/80 font-medium mb-3">MNB Research</p>
+                  <ul class="space-y-2 text-fluid-sm text-textMuted" aria-label="Key responsibilities">
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Market research and competitive analysis</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Lead generation and business strategy</li>
+                    <li class="flex items-center gap-2"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Operations management and process optimization</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="lg:w-1/2 lg:pr-12"></div>
+            </article>
+
+            <!-- Freelance Web Development -->
+            <article class="timeline-item relative" data-reveal="fade-up" style="--d: .3s" role="listitem">
+              <div class="lg:w-1/2 lg:pr-12 text-right">
+                <div class="card card-interactive group p-6 relative">
+                  <div class="timeline-badge absolute right-0 top-1/2 -translate-y-1/2 -translate-x-1/2 lg:-translate-x-full w-12 h-12 rounded-full bg-gradient-to-br from-accentViolet to-purple-600 flex items-center justify-center shadow-glow-violet z-10" aria-hidden="true">
+                    <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                  </div>
+                  <div class="flex items-center gap-3 mb-4 justify-end lg:justify-start">
+                    <span class="badge badge-violet">Freelance</span>
+                    <time class="text-fluid-sm text-textMuted font-mono" datetime="2024">2024</time>
+                  </div>
+                  <h3 class="font-display text-fluid-xl font-normal text-text mb-2">Freelance Frontend Developer</h3>
+                  <p class="text-fluid-base text-accent/80 font-medium mb-3">Prescripto – Doctor Appointment Platform</p>
+                  <ul class="space-y-2 text-fluid-sm text-textMuted" aria-label="Key achievements">
+                    <li class="flex items-center gap-2 justify-end lg:justify-start"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Built responsive appointment booking system with React.js & Tailwind CSS</li>
+                    <li class="flex items-center gap-2 justify-end lg:justify-start"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Implemented patient-doctor scheduling, availability management, and notifications</li>
+                    <li class="flex items-center gap-2 justify-end lg:justify-start"><svg class="w-4 h-4 text-accentCyan flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Delivered production-ready code with modern UI/UX practices</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="lg:w-1/2 lg:pl-12 lg:pt-8"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section id="achievements" class="section py-26 md:py-30 px-6" aria-labelledby="achievements-heading">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16" data-reveal="fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/50 border border-border backdrop-blur-xl mb-6" data-reveal="fade-up" style="--d: .1s">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+            <span class="text-fluid-sm text-textMuted font-medium tracking-wide">Recognition</span>
+          </div>
+          <h2 id="achievements-heading" class="font-display text-fluid-3xl font-normal text-text" data-reveal="fade-up" style="--d: .2s" data-split>
+            Achievements & Coding Profiles
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16" role="list" aria-label="Achievements">
+          <article class="card card-interactive group p-6 text-center relative overflow-hidden" data-reveal="fade-up" style="--d: .1s" role="listitem">
+            <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-8 h-8 text-bg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div class="font-display text-fluid-3xl font-normal text-amber-400 mb-1">1416</div>
+              <div class="text-fluid-sm text-textMuted">CodeChef Rating</div>
+            </div>
+          </article>
+
+          <article class="card card-interactive group p-6 text-center relative overflow-hidden" data-reveal="fade-up" style="--d: .2s" role="listitem">
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-8 h-8 text-bg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div class="font-display text-fluid-3xl font-normal text-blue-400 mb-1">823</div>
+              <div class="text-fluid-sm text-textMuted">Codeforces Rating</div>
+            </div>
+          </article>
+
+          <article class="card card-interactive group p-6 text-center relative overflow-hidden" data-reveal="fade-up" style="--d: .3s" role="listitem">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-8 h-8 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div class="font-display text-fluid-xl font-normal text-green-400 mb-1">National Level</div>
+              <div class="text-fluid-sm text-textMuted">Volleyball Participation</div>
+            </div>
+          </article>
+
+          <article class="card card-interactive group p-6 text-center relative overflow-hidden" data-reveal="fade-up" style="--d: .4s" role="listitem">
+            <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-8 h-8 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m10-12v4m2-2h4m-10 10v4m2-2h4m-6-4a2 2 0 11-4 0 2 2 0 014 0zm8 0a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              </div>
+              <div class="font-display text-fluid-xl font-normal text-purple-400 mb-1">Rajya Puraskar</div>
+              <div class="text-fluid-sm text-textMuted">Scouts & Guides Award</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Coding Profile Cards -->
+        <div class="grid md:grid-cols-2 gap-6" data-reveal="fade-up" style="--d: .5s" role="list" aria-label="Coding profiles">
+          <a href="https://www.codechef.com/users/an04jali" target="_blank" rel="noopener noreferrer" class="card card-interactive group p-6 flex items-center gap-6 profile-card" role="listitem">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7 text-bg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-display text-fluid-lg font-normal text-text group-hover:text-accent transition-colors">CodeChef Profile</h3>
+              <p class="text-fluid-sm text-textMuted mt-1">Rating: 1416 | 3★ Coder</p>
+              <p class="text-fluid-xs text-accent/70 mt-2 font-medium">View Profile →</p>
+            </div>
+            <svg class="w-5 h-5 text-textMuted group-hover:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+
+          <a href="https://codeforces.com/profile/an04jali" target="_blank" rel="noopener noreferrer" class="card card-interactive group p-6 flex items-center gap-6 profile-card" role="listitem">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7 text-bg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-display text-fluid-lg font-normal text-text group-hover:text-accentCyan transition-colors">Codeforces Profile</h3>
+              <p class="text-fluid-sm text-textMuted mt-1">Rating: 823 | Active Competitor</p>
+              <p class="text-fluid-xs text-accentCyan/70 mt-2 font-medium">View Profile →</p>
+            </div>
+            <svg class="w-5 h-5 text-textMuted group-hover:text-accentCyan transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB SECTION -->
+    <section id="github" class="section py-26 md:py-30 px-6" aria-labelledby="github-heading">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16" data-reveal="fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/50 border border-border backdrop-blur-xl mb-6" data-reveal="fade-up" style="--d: .1s">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span>
+            <span class="text-fluid-sm text-textMuted font-medium tracking-wide">Open Source</span>
+          </div>
+          <h2 id="github-heading" class="font-display text-fluid-3xl font-normal text-text" data-reveal="fade-up" style="--d: .2s" data-split>
+            GitHub Activity
+          </h2>
+          <p class="text-fluid-lg text-textMuted mt-4 max-w-2xl mx-auto" data-reveal="fade-up" style="--d: .3s">
+            51 public repositories • 12 stars • Active contributor to AI/ML and full-stack projects
+          </p>
+        </div>
+
+        <!-- GitHub Stats Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12" data-reveal="fade-up" style="--d: .4s" role="list" aria-label="GitHub statistics">
+          <article class="card card-interactive p-6 text-center" role="listitem">
+            <div class="font-display text-fluid-3xl font-normal text-accent mb-1" id="gh-repos">51</div>
+            <div class="text-fluid-sm text-textMuted">Repositories</div>
+          </article>
+          <article class="card card-interactive p-6 text-center" role="listitem">
+            <div class="font-display text-fluid-3xl font-normal text-accentViolet mb-1" id="gh-stars">12</div>
+            <div class="text-fluid-sm text-textMuted">Stars Earned</div>
+          </article>
+          <article class="card card-interactive p-6 text-center" role="listitem">
+            <div class="font-display text-fluid-3xl font-normal text-accentCyan mb-1" id="gh-followers">4</div>
+            <div class="text-fluid-sm text-textMuted">Followers</div>
+          </article>
+        </div>
+
+        <!-- Featured Repositories -->
+        <div class="space-y-4" id="github-repos" role="list" aria-label="Featured repositories">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="text-center mt-10" data-reveal="fade-up" style="--d: .6s">
+          <a href="https://github.com/an04jali" target="_blank" rel="noopener noreferrer" class="btn btn-glass group inline-flex">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            <span>View All Repositories</span>
+            <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section py-26 md:py-30 px-6 relative" aria-labelledby="contact-heading">
+      <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,212,255,0.08)_0%,transparent_70%)] blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        <div class="absolute top-0 left-0 w-[400px] h-[400px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.06)_0%,transparent_70%)] blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center mb-16" data-reveal="fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/50 border border-border backdrop-blur-xl mb-6" data-reveal="fade-up" style="--d: .1s">
+            <span class="w-2 h-2 rounded-full bg-accentCyan animate-ping"></span>
+            <span class="text-fluid-sm text-textMuted font-medium tracking-wide">Get In Touch</span>
+          </div>
+          <h2 id="contact-heading" class="font-display text-fluid-3xl font-normal text-text" data-reveal="fade-up" style="--d: .2s" data-split>
+            Have an Interesting Opportunity? Let's Connect.
+          </h2>
+          <p class="text-fluid-lg text-textMuted mt-4 max-w-2xl mx-auto" data-reveal="fade-up" style="--d: .3s">
+            I'm always open to discussing new projects, collaboration opportunities, or just having a conversation about technology.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-16">
+          <!-- Contact Info -->
+          <div data-reveal="fade-right">
+            <div class="space-y-6 mb-12">
+              <a href="mailto:aarti.singhh1518@gmail.com" class="contact-item card card-interactive group p-6 flex items-center gap-6" data-reveal="fade-up" style="--d: .1s">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent to-accentCyan flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <svg class="w-7 h-7 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-fluid-lg font-normal text-text group-hover:text-accent transition-colors">Email</h3>
+                  <p class="text-fluid-sm text-textMuted mt-1">aarti.singhh1518@gmail.com</p>
+                </div>
+                <svg class="w-5 h-5 text-textMuted group-hover:text-accent transition-colors ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+
+              <a href="https://github.com/an04jali" target="_blank" rel="noopener noreferrer" class="contact-item card card-interactive group p-6 flex items-center gap-6" data-reveal="fade-up" style="--d: .2s">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-900 border border-border flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <svg class="w-7 h-7 text-text" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-fluid-lg font-normal text-text group-hover:text-accent transition-colors">GitHub</h3>
+                  <p class="text-fluid-sm text-textMuted mt-1">github.com/an04jali</p>
+                </div>
+                <svg class="w-5 h-5 text-textMuted group-hover:text-accent transition-colors ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+
+              <a href="https://www.linkedin.com/in/aarti-singh-355b7b1a3/" target="_blank" rel="noopener noreferrer" class="contact-item card card-interactive group p-6 flex items-center gap-6" data-reveal="fade-up" style="--d: .3s">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-fluid-lg font-normal text-text group-hover:text-accent transition-colors">LinkedIn</h3>
+                  <p class="text-fluid-sm text-textMuted mt-1">aarti-singh-355b7b1a3</p>
+                </div>
+                <svg class="w-5 h-5 text-textMuted group-hover:text-accent transition-colors ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+
+              <a href="https://x.com/anjali17singh" target="_blank" rel="noopener noreferrer" class="contact-item card card-interactive group p-6 flex items-center gap-6" data-reveal="fade-up" style="--d: .4s">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-900 border border-border flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <svg class="w-7 h-7 text-text" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-fluid-lg font-normal text-text group-hover:text-accent transition-colors">X (Twitter)</h3>
+                  <p class="text-fluid-sm text-textMuted mt-1">@anjali17singh</p>
+                </div>
+                <svg class="w-5 h-5 text-textMuted group-hover:text-accent transition-colors ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4" data-reveal="fade-up" style="--d: .5s">
+              <a href="#contact-form" class="btn btn-primary group w-full sm:w-auto">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                <span>Send Message</span>
+              </a>
+              <a href="assets/resume.pdf" class="btn btn-glass group w-full sm:w-auto" download>
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Download Resume</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div data-reveal="fade-left">
+            <form id="contact-form" class="card p-6 md:p-8" data-craftable-form="contact" novalidate>
+              <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label for="name" class="block text-fluid-sm font-medium text-text mb-2">Name</label>
+                  <input type="text" id="name" name="name" required autocomplete="name" class="input w-full" placeholder="Your name" aria-describedby="name-error">
+                  <p id="name-error" class="text-fluid-xs text-red-400 mt-1 hidden" aria-live="polite"></p>
+                </div>
+                <div>
+                  <label for="email" class="block text-fluid-sm font-medium text-text mb-2">Email</label>
+                  <input type="email" id="email" name="email" required autocomplete="email" class="input w-full" placeholder="your@email.com" aria-describedby="email-error">
+                  <p id="email-error" class="text-fluid-xs text-red-400 mt-1 hidden" aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="mb-6">
+                <label for="subject" class="block text-fluid-sm font-medium text-text mb-2">Subject</label>
+                <input type="text" id="subject" name="subject" required class="input w-full" placeholder="Project inquiry, collaboration, etc." aria-describedby="subject-error">
+                <p id="subject-error" class="text-fluid-xs text-red-400 mt-1 hidden" aria-live="polite"></p>
+              </div>
+              <div class="mb-6">
+                <label for="message" class="block text-fluid-sm font-medium text-text mb-2">Message</label>
+                <textarea id="message" name="message" rows="5" required class="input w-full" placeholder="Tell me about your project or opportunity..." aria-describedby="message-error"></textarea>
+                <p id="message-error" class="text-fluid-xs text-red-400 mt-1 hidden" aria-live="polite"></p>
+              </div>
+              <button type="submit" class="btn btn-primary w-full sm:w-auto group" id="submit-btn">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-loading hidden"><svg class="animate-spin -ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Sending...</span>
+              </button>
+              <p data-craftable-success class="text-fluid-sm text-green-400 mt-4 text-center hidden" id="form-success">Thanks! I'll get back to you soon.</p>
+              <p class="text-fluid-xs text-textMuted/50 mt-4 text-center" id="form-error" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer py-12 px-6 border-t border-border" role="contentinfo">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <a href="#top" class="nav-brand" aria-label="Aarti Singh - Home">
+            <span class="font-display text-fluid-xl font-normal text-text">Aarti Singh</span>
+          </a>
+          <p class="text-fluid-sm text-textMuted mt-2">Computer Science Engineer • Full Stack Developer • AI Enthusiast</p>
+        </div>
+        <div class="flex items-center gap-6" role="list" aria-label="Footer social links">
+          <a href="https://github.com/an04jali" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" role="listitem">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/aarti-singh-355b7b1a3/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" role="listitem">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="mailto:aarti.singhh1518@gmail.com" class="social-link" aria-label="Email" role="listitem">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+        </div>
+        <p class="text-fluid-xs text-textMuted/50 text-center md:text-right">© 2026 Aarti Singh. Built with care.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 z-40 w-12 h-12 rounded-2xl bg-surface/80 backdrop-blur-xl border border-border flex items-center justify-center shadow-card opacity-0 invisible transition-all duration-300" aria-label="Back to top" aria-hidden="true">
+    <svg class="w-6 h-6 text-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <!-- Scripts -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    }
+  }
+  </script>
+<script type="module" data-craft3d-hook>
+/* Craftable 3D hook: added by Craftable. Remove this script to turn it off. */
+import * as THREE from 'three';
+(() => {
+  const W = window; if (W.__craft3dHook) return; W.__craft3dHook = 1;
+  const REAL = !!document.querySelector('script[data-craft3d-hook][data-realism="1"]');
+  const low = /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent) && ((navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 3);
+  const waits = [], frames = []; let first = null, busy = false, n = 0, follow = null, off = null;
+  W.craft3d = { THREE, scene: null, renderer: null, camera: null,
+    ready(cb) { return new Promise((res) => { const go = (o) => { try { if (cb) cb(o); } catch (e) { console.warn('craft3d', e); } res(o); }; if (first) go(first); else waits.push(go); }); },
+    onFrame(cb) { if (typeof cb === 'function') frames.push(cb); } };
+  const seen = new WeakSet(), mats = new WeakSet();
+  let last = performance.now();
+  const sky = (r, scene) => {
+    const pm = new THREE.PMREMGenerator(r), s = new THREE.Scene();
+    const bg = scene.background && scene.background.isColor ? scene.background : (scene.fog && scene.fog.color) || null;
+    const night = bg ? (bg.r + bg.g + bg.b) / 3 < 0.12 : false;
+    const top = new THREE.Color(night ? 0x0b1430 : 0x5d8fd6), mid = new THREE.Color(night ? 0x2a3350 : 0xe6eef6), bot = new THREE.Color(night ? 0x07080c : 0x3b4048);
+    if (bg && !night) { mid.lerp(bg, 0.35); top.lerp(bg, 0.25); }
+    const g = new THREE.SphereGeometry(50, 32, 16), p = g.attributes.position, c = [];
+    for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 50; const k = y > 0 ? mid.clone().lerp(top, Math.pow(y, 0.6)) : mid.clone().lerp(bot, Math.min(1, -y * 3)); c.push(k.r, k.g, k.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+    s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(5, 16, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(night ? 0.6 : 9, night ? 0.7 : 8.4, night ? 1 : 7.2) }));
+    sun.position.set(24, 30, 16); s.add(sun);
+    busy = true; let t = null; try { t = pm.fromScene(s, 0.035).texture; } finally { busy = false; pm.dispose(); g.dispose(); }
+    return t;
+  };
+  const tex = (m, r) => { const a = Math.min(8, r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 1);
+    for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) { const t = m[k]; if (t && t.isTexture && t.anisotropy < a && t.image && (t.image.width || t.image.videoWidth)) { t.anisotropy = a; t.needsUpdate = true; } } };
+  const upMat = (m, r) => {
+    if (!m || mats.has(m)) return m; mats.add(m);
+    if ((m.isMeshLambertMaterial || m.isMeshPhongMaterial) && !m.wireframe) {
+      const s = new THREE.MeshStandardMaterial({ map: m.map, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, transparent: m.transparent, opacity: m.opacity, side: m.side, vertexColors: m.vertexColors, flatShading: m.flatShading, fog: m.fog, alphaTest: m.alphaTest, depthWrite: m.depthWrite, visible: m.visible, normalMap: m.normalMap || null });
+      s.color = m.color; s.emissive = m.emissive;   // the same colour objects: the page can still change them
+      s.roughness = m.isMeshPhongMaterial ? Math.max(0.14, 1 - Math.sqrt(Math.min(100, m.shininess || 30) / 100)) : 0.82; s.metalness = 0;
+      s.name = m.name; s.userData = m.userData; mats.add(s); tex(s, r); return s;
+    }
+    if (m.isMeshStandardMaterial) { if (m.envMapIntensity < 1) m.envMapIntensity = 1; tex(m, r); m.needsUpdate = true; }
+    return m;
+  };
+  const sweep = (r, scene) => {
+    scene.traverse((o) => {
+      if (!o.isMesh || seen.has(o)) return; seen.add(o);
+      if (Array.isArray(o.material)) o.material = o.material.map((m) => upMat(m, r)); else o.material = upMat(o.material, r);
+      const mm = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (!mm || mm.isMeshBasicMaterial || mm.isShaderMaterial || mm.transparent) return;
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+      const rad = (o.geometry.boundingSphere ? o.geometry.boundingSphere.radius : 0) * Math.max(o.scale.x, o.scale.y, o.scale.z);
+      o.receiveShadow = true; if (rad < 25 && !o.isInstancedMesh) o.castShadow = true;
+    });
+  };
+  const setup = (r, scene) => {
+    if (r.toneMapping === THREE.NoToneMapping) { r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; }
+    if (!scene.environment) Promise.resolve().then(() => { if (!scene.environment) scene.environment = sky(r, scene); });
+    let dl = null, has = false;
+    scene.traverse((o) => { if (o.isDirectionalLight) { if (o.castShadow) has = true; if (!dl || o.intensity > dl.intensity) dl = o; } });
+    if (!low) { r.shadowMap.enabled = true; if (!has) r.shadowMap.type = THREE.PCFSoftShadowMap; }
+    if (!low && !has && dl) {
+      dl.castShadow = true; dl.shadow.mapSize.set(2048, 2048); const c = dl.shadow.camera;
+      c.left = -45; c.right = 45; c.top = 45; c.bottom = -45; c.near = 0.5; c.far = 400; c.updateProjectionMatrix();
+      dl.shadow.bias = -0.0004; dl.shadow.normalBias = 0.04;
+      if (!dl.target.parent) scene.add(dl.target);
+      off = dl.position.clone().sub(dl.target.position); if (off.lengthSq() < 1e-6) off.set(30, 50, 20); off.setLength(120); follow = dl;
+    }
+    scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if (m && m.isMaterial) m.needsUpdate = true; }); });
+  };
+  const v = new THREE.Vector3(), SP = THREE.Scene.prototype, obr0 = SP.onBeforeRender;
+  SP.onBeforeRender = function (r, scene, camera) {
+    if (!busy && camera) {
+      try {
+        if (!first) { first = W.craft3d; Object.assign(first, { scene, renderer: r, camera }); if (REAL) setup(r, scene); waits.splice(0).forEach((f) => f(first)); }
+        if (scene === first.scene) {
+          first.camera = camera;
+          if (REAL && (n++ % 60 === 0)) sweep(r, scene);
+          if (follow) { camera.getWorldPosition(v); follow.target.position.copy(v); follow.position.copy(v).add(off); follow.target.updateMatrixWorld(); }
+          if (frames.length) { const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now; for (const f of frames.slice()) { try { f(dt, first); } catch (e) { console.warn('craft3d frame', e); frames.splice(frames.indexOf(f), 1); } } }
+        }
+      } catch (e) { console.warn('craft3d', e); }
+    }
+    return obr0.apply(this, arguments);
+  };
+})();
+</script>
+  <script src="script.js" type="module"></script>
+<script type="module" data-p3d>
+import { premium3d } from 'https://craftable.sites.tab.bot/api/3d/lib/examples/jsm/craftable/Premium3D.js?v=4';
+premium3d({ model: 'laptop', env: 'studio', fog: '#0a0f1a', fragments: 'none', colors: ['#00d4ff', '#22d3ee'] });
+</script>
+<script type="module" src="enhance.js"></script>
+<script defer src="addon.js"></script>
+<script type="module" src="addon-2.js"></script>
+</body>
+</html>

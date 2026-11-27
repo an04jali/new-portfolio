@@ -1,0 +1,278 @@
+/* ========================================
+   HERO LAYOUT FIXES
+   ======================================== */
+
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#hero .hero-content {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: center !important;
+  gap: 4rem !important;
+  text-align: left !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 4rem 2rem !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+#hero .hero-content > *:first-child {
+  grid-column: 1;
+}
+
+#hero .hero-content > *:last-child {
+  grid-column: 2;
+}
+
+/* Hero canvas on right side */
+#hero-canvas {
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  width: 55% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Remove duplicate subtitle */
+#hero .hero-content p:has(br) {
+  display: none !important;
+}
+
+/* Hero badge */
+#hero .hero-badge {
+  justify-self: start !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Hero heading */
+#hero #hero-heading {
+  font-size: clamp(2.5rem, 5vw, 4.5rem) !important;
+  line-height: 1.1 !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Hero description */
+#hero .hero-content > p:not(.hero-badge):not(:has(br)) {
+  font-size: clamp(1.125rem, 2vw, 1.375rem) !important;
+  max-width: 90% !important;
+  margin-bottom: 2rem !important;
+  color: var(--text-muted) !important;
+}
+
+/* Button group */
+#hero .flex.flex-col.sm\\:flex-row {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  margin-bottom: 2rem !important;
+  justify-content: flex-start !important;
+}
+
+/* Hero social icons */
+.hero-social {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  margin-top: 1.5rem !important;
+}
+
+.hero-social .social-link {
+  width: 44px !important;
+  height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: rgba(17, 24, 39, 0.6) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  flex-shrink: 0 !important;
+}
+
+.hero-social .social-link:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 212, 255, 0.3) !important;
+}
+
+.hero-social .social-link svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* ========================================
+   REMOVE HERO STATS
+   ======================================== */
+
+.hero-stats {
+  display: none !important;
+}
+
+.stat-item {
+  display: none !important;
+}
+
+/* ========================================
+   SKILLS SECTION SPACING FIX
+   ======================================== */
+
+#skills {
+  min-height: auto !important;
+  padding-bottom: 4rem !important;
+}
+
+#skills .section {
+  padding-bottom: 0 !important;
+}
+
+#skills-canvas {
+  height: 500px !important;
+  max-height: 70vh !important;
+}
+
+#skills-legend {
+  margin-top: 2rem !important;
+  margin-bottom: 0 !important;
+}
+
+/* Remove gap after skills section */
+#skills + section {
+  margin-top: 0 !important;
+  padding-top: 4rem !important;
+}
+
+/* ========================================
+   REMOVE CONTEST STATISTICS
+   ======================================== */
+
+/* Hide any stat items with contest/rating content */
+.stat-item:has-text("CodeChef"),
+.stat-item:has-text("Codeforces"),
+.stat-item:has-text("rating"),
+.stat-item:has-text("ranking"),
+.stat-item:has-text("Repository"),
+.stat-item:has-text("repos") {
+  display: none !important;
+}
+
+/* Achievements section - hide contest stats */
+#achievements li:has-text("CodeChef"),
+#achievements li:has-text("Codeforces"),
+#achievements li:has-text("rating"),
+#achievements li:has-text("ranking"),
+#achievements .card:has-text("CodeChef"),
+#achievements .card:has-text("Codeforces"),
+#achievements .card:has-text("rating"),
+#achievements .card:has-text("ranking") {
+  display: none !important;
+}
+
+/* ========================================
+   NAVIGATION & BUTTON FIXES
+   ======================================== */
+
+/* Ensure all nav links work */
+.nav-link,
+.mobile-nav-link {
+  cursor: pointer !important;
+}
+
+/* Button focus states */
+.btn:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* ========================================
+   RESPONSIVE HERO
+   ======================================== */
+
+@media (max-width: 1024px) {
+  #hero .hero-content {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    text-align: center !important;
+    padding: 3rem 1.5rem !important;
+  }
+
+  #hero .hero-badge {
+    justify-self: center !important;
+  }
+
+  #hero .flex.flex-col.sm\\:flex-row {
+    justify-content: center !important;
+  }
+
+  .hero-social {
+    justify-content: center !important;
+  }
+
+  #hero-canvas {
+    position: fixed !important;
+    right: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0.3 !important;
+    z-index: -1 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #hero .hero-content {
+    padding: 2rem 1rem !important;
+  }
+
+  #hero #hero-heading {
+    font-size: clamp(2rem, 8vw, 3rem) !important;
+  }
+}
+
+/* ========================================
+   3D ERROR POPUP HIDDEN
+   ======================================== */
+
+[class*="error-popup"],
+[class*="model-error"],
+[id*="error-popup"],
+[id*="model-error"],
+[class*="load-error"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ========================================
+   SMOOTH SCROLL BEHAVIOR
+   ======================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* ========================================
+   FOCUS VISIBLE FOR ACCESSIBILITY
+   ======================================== */
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
