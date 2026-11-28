@@ -321,28 +321,33 @@ FEATURED PROJECTS
    Features: AI Article Writer, Blog Title Generator, AI Image Generation, Background Removal,
    Object Removal, Resume Reviewer, ATS Resume Scorer, AI Mock Interview, Job Application Assistant
 
-2. J D MATCHER - AI-Powered Resume-Job Matching
-   Tech: React.js, Node.js, Express.js, MongoDB, LLM APIs
-   Features: Resume upload, Job description analysis, AI-powered matching, Structured feedback
+2. SURAKSHANET – AI-Powered Crowd Monitoring System
+Tech: Python, YOLOv8, OpenCV, PyTorch, Streamlit
+Features: Real-time crowd detection, density analysis, movement tracking, risk identification, and automated safety alerts.
 
-3. FLOWSENTRY - Agentic MCP Compatibility System
+3. AGENT RADAR - Agentic MCP Compatibility System
    Tech: Python, LangGraph, MCP, Agentic AI, Pytest
    Features: MCP tool schema snapshotting, Breaking change detection, Workflow dependency analysis,
    Agentic impact investigation, Migration suggestions, Regression testing
 
 EXPERIENCE
-Business Operations Intern - MNB Research (2024)
-- Market research and competitive analysis
-- Lead generation and business strategy
-- Operations management and process optimization
+AI Implementation Intern - MNB Research (2024)
+- Developed and integrated 6+ REST APIs using Node.js, Express.js, and MongoDB.
+- Integrated Groq LLM APIs for AI-powered ATS resume scoring and skill-gap analysis.
+- Implemented JWT authentication, file uploads, and API testing using Postman.
 
-Freelance Frontend Developer - Prescripto (2024)
+Freelance Frontend Developer - DocAppointment (2024)
 - Built responsive doctor appointment booking system with React.js & Tailwind CSS
 - Implemented patient-doctor scheduling, availability management, notifications
 
 ACHIEVEMENTS
-- National-level Volleyball Participation
-- Rajya Puraskar Award in Scouts and Guides
+- 1st Runner-Up in CTF 2.0 (Capture The Flag), an inter-branch competition at MMMUT.
+- Cleared Round 2 of the Erricson Pan-India Hackathon.
+
+CERTIFICATES
+- AWS Certified Cloud Practitioner
+- Oracle Cloud Infrastructure 2025 Certified Generative AI Professional
+- Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate
 `.trim();
 
     const blob = new Blob([resumeContent], { type: 'text/plain' });
