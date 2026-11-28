@@ -1,5 +1,6 @@
 <!-- craftable:readme -->
 # Aarti Singh | Computer Science Engineer & AI Developer
+live: https://new-portfolio-76ib.vercel.app/
 
 Aarti Singh — Computer Science Engineer | Full Stack Developer | AI Enthusiast. Building intelligent systems and engineering digital experiences.
 
