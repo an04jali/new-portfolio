@@ -2,7 +2,7 @@
 
 Welcome to my personal developer portfolio! I'm a Computer Science Engineering student passionate about building scalable software solutions, AI-powered applications, and intelligent agentic systems.
 
-🌐 **Live Portfolio:** [View My Portfolio](https://my-portfolio-or5g.vercel.app/)
+🌐 **Live Portfolio:** [View My Portfolio](new-portfolio-76ib-oih2y0yjp-an04jalis-projects.vercel.app)
 
 ## 👩‍💻 About Me
 
