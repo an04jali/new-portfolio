@@ -1,33 +1,88 @@
-<!-- craftable:readme -->
-# Aarti Singh | Computer Science Engineer & AI Developer
-live: https://new-portfolio-76ib.vercel.app/
+# Aarti Singh | Portfolio
 
-Aarti Singh — Computer Science Engineer | Full Stack Developer | AI Enthusiast. Building intelligent systems and engineering digital experiences.
+Welcome to my personal developer portfolio! I'm a Computer Science Engineering student passionate about building scalable software solutions, AI-powered applications, and intelligent agentic systems.
 
-Made with [Craftable](https://craftable.sites.tab.bot).
+🌐 **Live Portfolio:** [View My Portfolio](https://my-portfolio-or5g.vercel.app/)
 
-## Files
+## 👩‍💻 About Me
 
-```
-…                           
-addon-2.css                 # styles (design tokens, components, animations)
-addon-2.js                  # JavaScript
-addon.css                   # styles (design tokens, components, animations)
-addon.js                    # JavaScript
-enhance.js                  # JavaScript
-index.html                  # home page
-script.js                   # JavaScript
-styles.css                  # styles (design tokens, components, animations)
-```
+- Computer Science Engineering student at Madan Mohan Malaviya University of Technology.
+- Interested in Software Engineering, Backend Development, Generative AI, and Agentic AI.
+- Experienced in building full-stack applications, REST APIs, and AI-powered systems.
+- Passionate about Data Structures, Algorithms, and problem-solving.
 
-## Contact links
+## 🛠️ Technical Skills
 
-- Linkedin: `https://www.linkedin.com/in/aarti-singh-355b7b1a3/`
-- Email: `mailto:aarti.singhh1518@gmail.com`
-- X: `https://x.com/anjali17singh`
+| Category | Technologies |
+|---|---|
+| Programming | C++, C, Python, Java, JavaScript, TypeScript, SQL |
+| Frontend | React.js, Next.js, HTML, CSS, Tailwind CSS |
+| Backend | Node.js, Express.js, FastAPI, REST APIs |
+| Databases | MongoDB, PostgreSQL, MySQL, Redis, pgvector |
+| AI & GenAI | LangChain, LangGraph, MCP, RAG, LLM APIs |
+| Tools & Platforms | Git, GitHub, Docker, Linux, Postman, Vercel |
 
-## Run it
+## 🚀 Featured Projects
 
-- Open `index.html` in a browser (no build step), or serve the folder: `npx serve .`
-- Publish in one tap from Craftable, or upload this folder to any static host.
-- Edit by chatting with Craftable; this README updates itself.
+### 1. AgentRadar – Agent Observability & Debugging Platform
+**Tech Stack:** Python, FastAPI, PostgreSQL, pgvector, Redis, React, TypeScript, LangGraph, MCP
+
+- Built an observability platform for monitoring AI agent executions.
+- Implemented real-time execution tracing and WebSocket-based monitoring.
+- Developed anomaly detection rules and AI-powered root cause analysis.
+- Integrated MCP tools and semantic failure search.
+
+### 2. CyberNova AI – AI-Powered SaaS Platform
+**Tech Stack:** React.js, Node.js, Express.js, FastAPI, MongoDB, Groq
+
+- Developed a full-stack AI-powered SaaS application.
+- Integrated LLM APIs for AI-based content generation and resume analysis.
+- Implemented authentication, REST APIs, and history management.
+- Deployed frontend and backend using Vercel and Render.
+
+### 3. SurakshaNet – AI-Based Crowd Monitoring System
+**Tech Stack:** Python, YOLOv8, OpenCV, PyTorch, Streamlit
+
+- Developed a computer vision-based crowd monitoring system.
+- Implemented real-time human detection and crowd analysis.
+- Used video processing techniques to monitor crowd activity.
+- Focused on identifying potentially unsafe crowd situations.
+
+## 🏆 Achievements & Recognition
+
+- 1st Runner-Up – CTF 2.0, Inter-Branch Competition at MMMUT.
+- Solved 600+ coding problems across LeetCode, CodeChef, Codeforces, and GeeksforGeeks.
+- CodeChef Rating: 1468.
+- Qualified Round 2 of the Ericsson Pan-India Hackathon.
+- Oracle Cloud Infrastructure 2025 Certified Generative AI Professional.
+
+## 💼 Experience
+
+**AI Implementation Intern – MNB Research**
+- Developed and integrated 6+ REST APIs using Node.js, Express.js, and MongoDB.
+- Integrated Groq LLM APIs for AI-powered resume scoring and skill-gap analysis.
+- Implemented authentication, file uploads, and API testing.
+
+**Freelance Frontend Developer – Ayurveda Chikitsalya**
+- Developed a responsive clinic website using React.js and Tailwind CSS.
+- Built reusable UI components and appointment booking functionality.
+
+## 📊 Coding Profiles
+
+- [CodeChef](https://www.codechef.com/users/an04jali)
+- [Codeforces](https://codeforces.com/profile/creatorb712)
+- [LeetCode](https://leetcode.com/u/Aarti_159/)
+- [GeeksforGeeks](https://www.geeksforgeeks.org/profile/creatoq3f5)
+
+## 📬 Connect With Me
+
+- **Email:** aarti.singhh1518@gmail.com
+- **LinkedIn:** [Aarti Singh](https://www.linkedin.com/in/aarti-singh-355b7b1a3/)
+- **GitHub:** [an04jali](https://github.com/an04jali)
+- **Portfolio:** [Visit Website](https://my-portfolio-or5g.vercel.app/)
+
+---
+
+⭐ If you find my work interesting, feel free to explore my repositories and connect with me!
+
+*Building intelligent systems. Engineering digital experiences.*
