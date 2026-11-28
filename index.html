@@ -649,56 +649,58 @@
       </div>
     </section>
 
-   
-<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16" role="list" aria-label="Achievements">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16" role="list" aria-label="Achievements">   
 
-  <!-- CodeChef -->
-  <article class="card card-interactive group p-6 text-center relative overflow-hidden" data-reveal="fade-up" style="--d: .1s" role="listitem">
-    <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-    <div class="relative z-10">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-        <svg class="w-8 h-8 text-bg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      </div>
-      <div class="font-display text-fluid-3xl font-normal text-amber-400 mb-1">1416</div>
-      <div class="text-fluid-sm text-textMuted">CodeChef Rating</div>
-    </div>
-  </article>
 
-  <!-- DSA -->
-  <article class="card card-interactive group p-6 text-center relative overflow-hidden" data-reveal="fade-up" style="--d: .2s" role="listitem">
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-    <div class="relative z-10">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-        <svg class="w-8 h-8 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 12h6m-6 4h6"/></svg>
-      </div>
-      <div class="font-display text-fluid-3xl font-normal text-blue-400 mb-1">600+</div>
-      <div class="text-fluid-sm text-textMuted">Problems Solved Across Coding Platforms</div>
-    </div>
-  </article>
 
-  <!-- CTF -->
-  <article class="card card-interactive group p-6 text-center relative overflow-hidden" data-reveal="fade-up" style="--d: .3s" role="listitem">
-    <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-    <div class="relative z-10">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-        <svg class="w-8 h-8 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 3z"/></svg>
-      </div>
-      <div class="font-display text-fluid-3xl font-normal text-green-400 mb-1">1st Runner-Up</div>
-      <div class="text-fluid-sm text-textMuted">CTF 2.0 – Inter-Branch Competition, MMMUT</div>
+<!-- CodeChef -->
+<article class="card card-interactive group p-5 text-center relative overflow-hidden min-w-0" data-reveal="fade-up" style="--d: .1s" role="listitem">
+  <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+  <div class="relative z-10">
+    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+      <svg class="w-6 h-6 text-bg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
     </div>
-  </article>
+    <div class="font-display text-4xl font-normal text-amber-400 mb-2">1416</div>
+    <div class="text-sm text-textMuted">CodeChef Rating</div>
+  </div>
+</article>
 
-  <!-- Certification & Hackathon -->
-  <article class="card card-interactive group p-6 text-center relative overflow-hidden" data-reveal="fade-up" style="--d: .4s" role="listitem">
-    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-    <div class="relative z-10">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-        <svg class="w-8 h-8 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-      </div>
-      <div class="font-display text-fluid-3xl font-normal text-purple-400 mb-1">Oracle OCI</div>
-      <div class="text-fluid-sm text-textMuted">2025 Generative AI Professional Certification</div>
+<!-- DSA -->
+<article class="card card-interactive group p-5 text-center relative overflow-hidden min-w-0" data-reveal="fade-up" style="--d: .2s" role="listitem">
+  <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+  <div class="relative z-10">
+    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+      <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 12h6m-6 4h6"/></svg>
     </div>
-  </article>
+    <div class="font-display text-4xl font-normal text-blue-400 mb-2">600+</div>
+    <div class="text-sm text-textMuted leading-relaxed">Problems Solved Across Coding Platforms</div>
+  </div>
+</article>
+
+<!-- CTF -->
+<article class="card card-interactive group p-5 text-center relative overflow-hidden min-w-0" data-reveal="fade-up" style="--d: .3s" role="listitem">
+  <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+  <div class="relative z-10">
+    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+      <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 3z"/></svg>
+    </div>
+    <div class="font-display text-2xl md:text-3xl font-normal text-green-400 mb-3">1st Runner-Up</div>
+    <div class="text-sm text-textMuted leading-relaxed">CTF 2.0 – Inter-Branch Competition, MMMUT</div>
+  </div>
+</article>
+
+<!-- Oracle Certification -->
+<article class="card card-interactive group p-5 text-center relative overflow-hidden min-w-0" data-reveal="fade-up" style="--d: .4s" role="listitem">
+  <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+  <div class="relative z-10">
+    <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+      <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+    </div>
+    <div class="font-display text-2xl md:text-3xl font-normal text-purple-400 mb-3">Oracle OCI</div>
+    <div class="text-sm text-textMuted leading-relaxed">2025 Generative AI Professional Certification</div>
+  </div>
+</article>
+
 
 </div>
 
